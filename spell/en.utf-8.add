@@ -6,3 +6,5 @@ $parameters/!
 class/!
 if/!
 cci/!
+test_current_config_connections
+log_progress/!

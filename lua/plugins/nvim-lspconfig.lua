@@ -1,4 +1,3 @@
-local lspconfig = require'lspconfig'
 local cmp_nvim_lsp = require'cmp_nvim_lsp'
 
 local keymap = vim.keymap -- for conciseness
@@ -36,22 +35,22 @@ end
 
 -- Lsp list: https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md
 
-lspconfig["html"].setup({
+vim.lsp.config('html', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
-lspconfig["cssls"].setup({
+vim.lsp.config('cssls', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
-lspconfig["tailwindcss"].setup({
+vim.lsp.config('tailwindcss', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
-lspconfig["lua_ls"].setup({
+vim.lsp.config('lua_ls', {
   capabilities = capabilities,
   on_attach = on_attach,
   settings = { -- custom settings for lua
@@ -71,27 +70,27 @@ lspconfig["lua_ls"].setup({
   },
 })
 
-lspconfig["dockerls"].setup({
+vim.lsp.config('dockerls', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
-lspconfig["eslint"].setup({
+vim.lsp.config('eslint', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
-lspconfig["jsonls"].setup({
+vim.lsp.config('jsonls', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
-lspconfig["marksman"].setup({
+vim.lsp.config('marksman', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
-lspconfig["phpactor"].setup({
+vim.lsp.config('phpactor', {
   capabilities = capabilities,
   on_attach = on_attach,
   init_options = {
@@ -100,7 +99,7 @@ lspconfig["phpactor"].setup({
   }
 })
 
-lspconfig["intelephense"].setup({
+vim.lsp.config('intelephense', {
   capabilities = capabilities,
   on_attach = on_attach,
   flags = {
@@ -108,66 +107,31 @@ lspconfig["intelephense"].setup({
   },
 })
 
-lspconfig["ruby_lsp"].setup({
+vim.lsp.config('ruby_lsp', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
-lspconfig["solargraph"].setup({
+vim.lsp.config('solargraph', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
-lspconfig["sqlls"].setup({
+vim.lsp.config('sqlls', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
-lspconfig["yamlls"].setup({
+vim.lsp.config('yamlls', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
-lspconfig["volar"].setup({
+vim.lsp.config('volar', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
 
--- Just for plugins linter
-lspconfig["pylsp"].setup({
-  capabilities = capabilities,
-  on_attach = on_attach,
-  settings = {
-    pylsp = {
-      plugins = {
-        -- formatter options
-        -- `:PylspInstall python-lsp-black` was needed
-        black = { enabled = true },
-        -- static typing check
-        pylsp_mypy = { enabled = true },
-        -- import sorting
-        -- `:PylspInstall pyls-isort` was needed
-        pyls_isort = { enabled = true },
-      },
-    },
-  },
-})
-
--- Nice completion
-lspconfig["pyright"].setup({
-  capabilities = capabilities,
-  on_attach = on_attach,
-  settings = {
-    pyright = {
-      autoImportCompletion = true
-    },
-    python = {
-      analysis = {
-        autoSearchPaths = true,
-        diagnosticMode = 'openFilesOnly',
-        useLibraryCodeForTypes = true,
-        typeCheckingMode = 'off'
-      }
-    }
-  }
-})
+-- pylsp and pyright not in vim.lsp.config, using vim.lsp.enable
+vim.lsp.enable('pylsp', true)
+vim.lsp.enable('basedpyright', true)

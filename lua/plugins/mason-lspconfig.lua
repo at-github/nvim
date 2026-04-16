@@ -11,7 +11,7 @@ mason_lspconfig.setup({
     'lua_ls',
     'marksman',
     'pylsp',
-    'pyright',
+    'basedpyright',
     'ruby_lsp',
     'solargraph',
     'sqlls',
@@ -20,4 +20,5 @@ mason_lspconfig.setup({
     'vue_ls',
     'yamlls'
   },
+  automatic_enable = true,
 })
