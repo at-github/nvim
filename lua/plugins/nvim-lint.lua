@@ -5,7 +5,8 @@ local linters = lint.linters
 linters.eslint.cmd = '/usr/local/bin/eslint'
 local eslint = require('lint.linters.eslint')
 eslint.args = {
-  '-c=/home/tarik/.config/nvim/eslint.json',
+  '--config',
+  '/home/tarik/.config/nvim/eslint.config.js',
 }
 
 -- PHP

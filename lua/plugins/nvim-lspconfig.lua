@@ -78,6 +78,12 @@ vim.lsp.config('dockerls', {
 vim.lsp.config('eslint', {
   capabilities = capabilities,
   on_attach = on_attach,
+  settings = {
+    options = {
+      overrideConfigFile = vim.fn.expand('~/.config/nvim/eslint.config.js')
+    },
+    useFlatConfig = true
+  }
 })
 
 vim.lsp.config('jsonls', {
@@ -132,6 +138,34 @@ vim.lsp.config('volar', {
   on_attach = on_attach,
 })
 
--- pylsp and pyright not in vim.lsp.config, using vim.lsp.enable
-vim.lsp.enable('pylsp', true)
-vim.lsp.enable('basedpyright', true)
+vim.lsp.config('pylsp', {
+  capabilities = capabilities,
+  on_attach = on_attach,
+  settings = {
+    pylsp = {
+      plugins = {
+        black = { enabled = true },
+        pylsp_mypy = { enabled = true },
+        pyls_isort = { enabled = true },
+      },
+    },
+  },
+})
+
+vim.lsp.config('basedpyright', {
+  capabilities = capabilities,
+  on_attach = on_attach,
+  settings = {
+    basedpyright = {
+      autoImportCompletion = true
+    },
+    python = {
+      analysis = {
+        autoSearchPaths = true,
+        diagnosticMode = 'openFilesOnly',
+        useLibraryCodeForTypes = true,
+        typeCheckingMode = 'off'
+      }
+    }
+  }
+})
