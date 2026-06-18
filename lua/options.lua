@@ -46,6 +46,10 @@ vim.cmd([[
     autocmd FileType yaml setlocal ts=4 sts=4 sw=4 expandtab
   augroup end
 
+  augroup vue_indent
+    autocmd FileType vue setlocal nosmartindent autoindent indentexpr=HtmlIndent()
+  augroup end
+
   augroup un_explicit_files
     autocmd BufRead,BufNewFile *.js.erb setfiletype javascript.erb
     autocmd BufRead,BufNewFile *.css.erb setfiletype css.erb

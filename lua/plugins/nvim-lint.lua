@@ -26,7 +26,8 @@ lint.linters_by_ft = {
   typescript = {'eslint'},
   typescriptreact = {'eslint'},
   php = {'phpcs'},
-  ruby = {'ruby'}
+  ruby = {'ruby'},
+  vue = {'eslint'}
 }
 
 vim.cmd('autocmd BufEnter,BufWritePost,InsertLeave * lua require("lint").try_lint()')

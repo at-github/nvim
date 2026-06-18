@@ -13,7 +13,7 @@ treesitter.setup {
   -- enable indentation
   indent = {
     enable = true,
-    disable = { 'ruby' }
+    disable = { 'ruby', 'vue' }
   },
   -- enable autotagging (w/ nvim-ts-autotag plugin)
   autotag = {enable = true},
@@ -41,6 +41,7 @@ treesitter.setup {
     'sql',
     'tsx',
     'typescript',
+    'vue',
     'yaml'
   },
   -- Automatically install missing parsers when entering buffer

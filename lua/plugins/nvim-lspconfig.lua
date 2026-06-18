@@ -35,6 +35,27 @@ end
 
 -- Lsp list: https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md
 
+vim.lsp.config('ts_ls', {
+  capabilities = capabilities,
+  on_attach = on_attach,
+  filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'vue' },
+  init_options = {
+    plugins = {
+      {
+        name = '@vue/typescript-plugin',
+        location = vim.fn.expand('~/.local/share/nvim/mason/packages/vue-language-server/node_modules/@vue/typescript-plugin'),
+        languages = { 'javascript', 'typescript', 'vue' },
+      },
+    },
+  },
+})
+
+vim.lsp.config('vue_ls', {
+  capabilities = capabilities,
+  on_attach = on_attach,
+  filetypes = {'vue'},
+})
+
 vim.lsp.config('html', {
   capabilities = capabilities,
   on_attach = on_attach,
@@ -129,11 +150,6 @@ vim.lsp.config('sqlls', {
 })
 
 vim.lsp.config('yamlls', {
-  capabilities = capabilities,
-  on_attach = on_attach,
-})
-
-vim.lsp.config('volar', {
   capabilities = capabilities,
   on_attach = on_attach,
 })
