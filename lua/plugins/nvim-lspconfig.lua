@@ -154,18 +154,10 @@ return {
       on_attach = on_attach,
     })
 
-    vim.lsp.config('pylsp', {
+    -- Python: ruff lints, formats and sorts imports, basedpyright handles the rest
+    vim.lsp.config('ruff', {
       capabilities = capabilities,
       on_attach = on_attach,
-      settings = {
-        pylsp = {
-          plugins = {
-            black = { enabled = true },
-            pylsp_mypy = { enabled = true },
-            pyls_isort = { enabled = true },
-          },
-        },
-      },
     })
 
     vim.lsp.config('basedpyright', {
@@ -173,16 +165,18 @@ return {
       on_attach = on_attach,
       settings = {
         basedpyright = {
-          autoImportCompletion = true
-        },
-        python = {
+          -- Imports are organized by ruff
+          disableOrganizeImports = true,
+          -- Real type errors only, style and unused code are left to ruff
           analysis = {
-            autoSearchPaths = true,
-            diagnosticMode = 'openFilesOnly',
-            useLibraryCodeForTypes = true,
-            typeCheckingMode = 'off'
-          }
-        }
+            typeCheckingMode = 'standard',
+            -- Already reported by ruff
+            diagnosticSeverityOverrides = {
+              reportUndefinedVariable = 'none', -- ruff F821
+              reportUnusedExpression = 'none', -- ruff B018
+            },
+          },
+        },
       }
     })
   end,
