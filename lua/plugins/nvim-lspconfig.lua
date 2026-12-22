@@ -12,7 +12,6 @@ return {
       local opts = { noremap = true, silent = true, buffer = bufnr }
 
       -- set keybinds
-      keymap.set("n", "gf", "<cmd>Lspsaga lsp_finder<CR>", opts) -- show definition, references
       keymap.set("n", "gD", "<Cmd>lua vim.lsp.buf.declaration()<CR>", opts) -- got to declaration
       keymap.set("n", "gd", "<cmd>Lspsaga peek_definition<CR>", opts) -- see definition and make edits in window
       keymap.set("n", "gi", "<cmd>lua vim.lsp.buf.implementation()<CR>", opts) -- go to implementation
@@ -23,7 +22,6 @@ return {
       keymap.set("n", "[d", "<cmd>Lspsaga diagnostic_jump_prev<CR>", opts) -- jump to previous diagnostic in buffer
       keymap.set("n", "]d", "<cmd>Lspsaga diagnostic_jump_next<CR>", opts) -- jump to next diagnostic in buffer
       keymap.set("n", "K", "<cmd>Lspsaga hover_doc<CR>", opts) -- show documentation for what is under cursor
-      keymap.set("n", "<leader>s", "<cmd>LSoutlineToggle<CR>", opts) -- see outline on right hand side
       keymap.set("n", "<space>f", "<cmd>lua vim.lsp.buf.format {async = true}<CR>", opts) -- format current buffer
     end
 

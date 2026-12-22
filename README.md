@@ -55,7 +55,6 @@ needing *git* or *composer*…
 
 ### Lspsaga
 
-- `gf` show definition
 - `gD` got to declaration
 - `gd` see definition
 - `gi` go to implementation
@@ -65,7 +64,6 @@ needing *git* or *composer*…
 - `[d` go to next dianostic
 - `]d` go to previous dianostic
 - `K` show documentation
-- `<leader>s` show structure
 - `<leader>f` format current buffer
 
 #### Typescript specific
