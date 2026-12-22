@@ -30,6 +30,17 @@ opt.spell = true
 -- Sidebar
 opt.number = true
 opt.numberwidth = 3 -- always reserve 3 spaces for line number
+-- Diagnostic symbols in the sign column (gutter)
+vim.diagnostic.config({
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = ' ',
+      [vim.diagnostic.severity.WARN] = ' ',
+      [vim.diagnostic.severity.HINT] = '󰋇 ',
+      [vim.diagnostic.severity.INFO] = ' ',
+    },
+  },
+})
 -- Search
 opt.ignorecase = true -- ignore letter case when searching
 opt.smartcase = true -- case insentive unless capitals used in search
