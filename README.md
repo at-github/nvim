@@ -119,21 +119,13 @@ To check run `:checkhealth` in neovim
 
 ## Plugins
 
-### Plugin manager: Packer
+### Plugin manager: [lazy.nvim](https://lazy.folke.io/)
 
-### For the first use
+- `lua/config/lazy.lua` installs lazy.nvim on first start, then loads every spec
+- `lua/plugins/<name>.lua`: one plugin per file, its spec and its configuration
+- `lazy-lock.json`: pinned plugin versions, to commit after each update
 
-[source](https://github.com/wbthomason/packer.nvim#quickstart)
-
-
-> To get started, first clone this repository to somewhere on your packpath, e.g.:
-```shell
-git clone --depth 1 https://github.com/wbthomason/packer.nvim\
- ~/.local/share/nvim/site/pack/packer/start/packer.nvim
-```
-> You must run this or `PackerSync` whenever you make changes to your plugin configuration
-> Regenerate compiled loader file
-> `:PackerCompile`
+Commands: `:Lazy` (UI), `:Lazy update`, `:Lazy restore` (back to the lockfile versions)
 
 ## External dependencies
 

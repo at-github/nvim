@@ -1,5 +1,3 @@
-vim.g.mapleader = ','
-
 local map = vim.api.nvim_set_keymap
 local noremap = { noremap = true }
 

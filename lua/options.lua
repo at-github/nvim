@@ -1,5 +1,8 @@
 local opt = vim.opt
 
+-- Leader must be set before lazy.nvim loads plugins
+vim.g.mapleader = ','
+
 -- basic settings
 opt.encoding = 'utf-8'
 opt.completeopt = 'menuone,noselect'

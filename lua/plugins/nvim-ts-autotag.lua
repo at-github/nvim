@@ -1,12 +1,1 @@
--- import nvim-treesitter plugin safely
-local status, treesitter = pcall(require, "nvim-treesitter.configs")
-
-if not status then
-  return
-end
-
-treesitter.setup {
-  autotag = {
-    enable = true,
-  }
-}
+return { 'windwp/nvim-ts-autotag', opts = {} } -- Autoclose and autorename html tags
